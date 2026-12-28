@@ -92,6 +92,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+
       - name: Install Gitleaks (checksum verified)
         run: |
           archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
@@ -102,3 +107,8 @@ jobs:
 
       - name: Scan git history
         run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --exit-code 1 .'
+
+      # Covers what the step above skips by file name or type, for example
+      # package-lock.json. Starts with a control test (docs/adr/0006).
+      - name: Scan every file version
+        run: node tools/secret-scan/cli.ts "$RUNNER_TEMP/gitleaks"

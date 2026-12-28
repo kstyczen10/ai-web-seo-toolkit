@@ -16,6 +16,7 @@ Two parts share one repository and are tested separately:
 | `src/pages/`                     | Placeholder home page and 404 page                                                            |
 | `tooling.env`                    | Turns off Astro telemetry in the npm scripts; no secrets                                      |
 | `tools/dependency-audit/`        | Applies reviewed exceptions to `npm audit` ([ADR-0007](adr/0007-vulnerability-exceptions.md)) |
+| `tools/secret-scan/`             | Scans every file version in the Git history ([ADR-0006](adr/0006-continuous-integration.md))  |
 | `security/audit-exceptions.json` | The exceptions, with expiry dates                                                             |
 
 An invalid profile or origin stops the build.
