@@ -1,0 +1,38 @@
+{
+  "name": "ai-web-seo-toolkit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Website starter and technical SEO audit toolkit for small-business websites",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^24.16.0 || ^26.3.0"
+  },
+  "scripts": {
+    "dev": "node --env-file=tooling.env node_modules/astro/bin/astro.mjs dev",
+    "build": "node --env-file=tooling.env node_modules/astro/bin/astro.mjs build",
+    "preview": "node --env-file=tooling.env node_modules/astro/bin/astro.mjs preview",
+    "check": "node --env-file=tooling.env node_modules/astro/bin/astro.mjs check",
+    "lint": "eslint --max-warnings=0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run",
+    "audit:deps": "node tools/dependency-audit/cli.ts",
+    "verify": "npm run format:check && npm run lint && npm run check && npm run test:unit && npm run build"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

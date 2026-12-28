@@ -1,0 +1,3 @@
+# Crawling is allowed in every profile, so that crawlers can read "noindex".
+User-agent: *
+Allow: /

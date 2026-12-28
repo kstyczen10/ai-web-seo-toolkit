@@ -1,0 +1,20 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+.astro/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Logs, editors and OS
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

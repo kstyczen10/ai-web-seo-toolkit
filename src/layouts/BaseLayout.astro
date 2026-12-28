@@ -1,0 +1,35 @@
+---
+import { settings } from '../config/current.ts';
+import { indexingTags } from '../config/indexing.ts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Required on purpose: every page states whether it may be indexed. */
+  indexable: boolean;
+}
+
+const { title, description, indexable } = Astro.props;
+const { noindex, canonical } = indexingTags(settings, {
+  indexable,
+  pathname: Astro.url.pathname,
+});
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

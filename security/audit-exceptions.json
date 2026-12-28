@@ -1,0 +1,121 @@
+{
+  "exceptions": [
+    {
+      "id": "GHSA-42h4-gpjh-8xhf",
+      "package": "domutils",
+      "severity": "high",
+      "affectedRange": ">=1.3.0 <=4.0.2",
+      "installedVersion": "3.2.2",
+      "paths": ["astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > domutils@3.2.2"],
+      "rationale": "The affected function is removeSubsets() in domutils. SVGO passes its own adapter with its own removeSubsets() to css-select. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-67qx-9g9r-35qr",
+      "package": "domutils",
+      "severity": "high",
+      "affectedRange": ">=2.8.0 <=4.0.2",
+      "installedVersion": "3.2.2",
+      "paths": ["astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > domutils@3.2.2"],
+      "rationale": "The affected function is getFeed(). SVGO 4.1.0 does not call it, and this project does not read feeds. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "severity": "moderate",
+      "affectedRange": ">=2.0.0 <8.1.0",
+      "installedVersion": "7.0.0",
+      "paths": [
+        "astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > css-what@7.0.0",
+        "astro@7.5.3 > svgo@4.1.0 > css-what@7.0.0"
+      ],
+      "rationale": "Affects parsing of deeply nested, hostile selectors. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "severity": "moderate",
+      "affectedRange": ">=3.0.0 <8.1.0",
+      "installedVersion": "7.0.0",
+      "paths": [
+        "astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > css-what@7.0.0",
+        "astro@7.5.3 > svgo@4.1.0 > css-what@7.0.0"
+      ],
+      "rationale": "Affects programs that write untrusted selectors into a stylesheet. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "severity": "moderate",
+      "affectedRange": ">=3.0.0 <8.1.0",
+      "installedVersion": "7.0.0",
+      "paths": [
+        "astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > css-what@7.0.0",
+        "astro@7.5.3 > svgo@4.1.0 > css-what@7.0.0"
+      ],
+      "rationale": "Affects serializing of deeply nested, hostile selectors. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-5pwf-qwq7-cwxj",
+      "package": "domutils",
+      "severity": "moderate",
+      "affectedRange": ">=1.0.0 <=4.0.2",
+      "installedVersion": "3.2.2",
+      "paths": ["astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > domutils@3.2.2"],
+      "rationale": "Affects findOne(), existsOne() and getElementById() on deeply nested documents. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-f3vc-4w2g-4762",
+      "package": "domutils",
+      "severity": "moderate",
+      "affectedRange": ">=1.1.0 <=4.0.2",
+      "installedVersion": "3.2.2",
+      "paths": ["astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > domutils@3.2.2"],
+      "rationale": "Affects text extraction from deeply nested documents. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-pvqx-4ghw-x6gp",
+      "package": "domutils",
+      "severity": "moderate",
+      "affectedRange": ">=1.5.0 <=4.0.2",
+      "installedVersion": "3.2.2",
+      "paths": ["astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > domutils@3.2.2"],
+      "rationale": "Affects comparing the positions of deeply nested nodes. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    },
+    {
+      "id": "GHSA-qx47-vpjg-465w",
+      "package": "domutils",
+      "severity": "moderate",
+      "affectedRange": ">=3.1.0 <=4.0.2",
+      "installedVersion": "3.2.2",
+      "paths": ["astro@7.5.3 > svgo@4.1.0 > css-select@6.0.0 > domutils@3.2.2"],
+      "rationale": "Affects find() and findAll() on deeply nested documents. Astro loads SVGO only when svgoOptimizer is configured, which this project does not do. No SVGO release with fixed dependencies exists.",
+      "mitigation": "Keep svgoOptimizer disabled (checked by a test). Do not process untrusted SVG files or feeds.",
+      "reviewed": "2026-12-28",
+      "expires": "2027-01-27"
+    }
+  ]
+}

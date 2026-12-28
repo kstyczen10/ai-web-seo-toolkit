@@ -1,0 +1,29 @@
+:root {
+  --color-text: #1f2933;
+  --color-background: #ffffff;
+  --color-link: #0b5394;
+  --content-width: 65ch;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+a {
+  color: var(--color-link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-link);
+  outline-offset: 2px;
+}
