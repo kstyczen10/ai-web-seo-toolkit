@@ -16,16 +16,17 @@ Only the latest commit on `main` is supported until the first release.
 
 ## Current controls
 
-| Risk                         | Control                                                                   |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| Compromised npm package      | Exact versions, install scripts off, 7-day release age, reviewed lockfile |
-| Known vulnerable package     | `npm run audit:deps` in CI; new high and critical findings fail the job   |
-| Changed CI action            | Actions pinned to full commit SHAs, read-only token                       |
-| Leaked secret                | Gitleaks scans the full Git history in CI                                 |
-| Accidental npm publication   | `"private": true`, checked by a test                                      |
-| Preview or demo gets indexed | `noindex` unless the `production` profile is requested by name            |
+| Risk                         | Control                                                                                |
+| ---------------------------- | -------------------------------------------------------------------------------------- |
+| Compromised npm package      | Exact versions, install scripts off, 7-day release age, reviewed lockfile              |
+| Known vulnerable package     | `npm run audit:deps` in CI and every week; new high and critical findings fail the job |
+| Changed CI action            | Actions pinned to full commit SHAs, read-only token                                    |
+| Leaked secret                | Gitleaks scans every file version in the Git history in CI, including lockfiles        |
+| Unchecked change on `main`   | Pull request and five passing checks required                                          |
+| Accidental npm publication   | `"private": true`, checked by a test                                                   |
+| Preview or demo gets indexed | `noindex` unless the `production` profile is requested by name                         |
 
-**Limits:** installed packages still run code during lint, test and build. `noindex` is not access control. Confidential previews need a password at the host.
+**Limits:** a secret scan finds known patterns only, and a secret that reached GitHub must be revoked even if it is removed later. Installed packages still run code during lint, test and build. `noindex` is not access control. Confidential previews need a password at the host.
 
 ## Known findings
 
