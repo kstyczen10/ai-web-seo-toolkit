@@ -2,7 +2,7 @@
 
 A website starter and a technical SEO audit tool for small-business websites, built with AI assistance and human approval.
 
-**Status: milestone M1, foundation.** The repository contains a placeholder site with two pages, build profiles and quality checks. The audit tool, the demo website and the delivery workflow do not exist yet: see the [roadmap](docs/roadmap.md).
+**Status: milestone M2, agent workflow, in progress.** The foundation (M1) is complete: a placeholder site with two pages, build profiles and quality checks. M2 has started with rules for AI agents and templates for specifications. The audit tool and the demo website do not exist yet: see the [roadmap](docs/roadmap.md).
 
 This project does not promise search rankings.
 
@@ -48,6 +48,7 @@ The rules for each profile are in the [indexing policy](docs/indexing-policy.md)
 - [Architecture](docs/architecture.md)
 - [Indexing policy](docs/indexing-policy.md)
 - [Decisions](docs/adr/)
+- [Rules for AI agents](AGENTS.md) and [specifications](specs/README.md)
 - [References](docs/references.md)
 - [Contributing](CONTRIBUTING.md) and [security](SECURITY.md)
 
