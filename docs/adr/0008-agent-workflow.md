@@ -38,7 +38,7 @@ M2 introduces this in five pull requests: instructions; guards; review; website 
 
 ## Consequences
 
-- Until the later pull requests are merged, these rules are instructions only. Nothing enforces them technically.
+- Technical limits follow in [ADR-0009](0009-agent-guards.md). Until the later pull requests are merged, the other rules are instructions only.
 - Instructions, permission rules and hooks reduce mistakes. They are not an isolated environment: on native Windows, Claude Code has no sandbox for commands.
 - An agent can still misunderstand an instruction or miss a defect. Tests, CI and the owner's review remain necessary.
 - Everything an agent reads reaches its AI provider. The owner decides for each client what may be used.

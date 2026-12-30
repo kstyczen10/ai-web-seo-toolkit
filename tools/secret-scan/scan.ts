@@ -27,7 +27,7 @@ export interface ScanResult {
   findings: Finding[];
 }
 
-interface Blob {
+export interface Blob {
   id: string;
   size: number;
   path: string;
@@ -46,7 +46,7 @@ const GROUP_BYTES = 32 * MEBIBYTE;
 const TIMEOUT_MS = 180_000;
 
 /** Without settings that point Git elsewhere or weaken Gitleaks. */
-function cleanEnvironment(): NodeJS.ProcessEnv {
+export function cleanEnvironment(): NodeJS.ProcessEnv {
   const kept = Object.entries(process.env).filter(
     ([name]) => !/^(?:GIT_|GITLEAKS_)/i.test(name),
   );
@@ -189,11 +189,12 @@ function readFindings(reportPath: string, blobs: Blob[]): Finding[] {
 }
 
 /**
- * Exports and scans one repository. `workFolder` must be empty; the caller
- * deletes it, because it then holds copies of the whole history.
+ * Exports and scans the given file contents. `workFolder` must be empty; the
+ * caller deletes it, because it then holds copies of the files.
  */
-export function scanHistory(
+export function scanBlobs(
   gitDir: string,
+  blobs: Blob[],
   gitleaks: readonly string[],
   workFolder: string,
 ): ScanResult {
@@ -202,7 +203,6 @@ export function scanHistory(
   const files = join(workFolder, 'files');
   const reportPath = join(workFolder, 'report.json');
   mkdirSync(files);
-  const blobs = listBlobs(gitDir);
   const bytes = exportBlobs(gitDir, blobs, files);
 
   const args = [
@@ -240,6 +240,15 @@ export function scanHistory(
     );
   }
   return { blobs: blobs.length, bytes, findings };
+}
+
+/** Scans every file version of one repository. */
+export function scanHistory(
+  gitDir: string,
+  gitleaks: readonly string[],
+  workFolder: string,
+): ScanResult {
+  return scanBlobs(gitDir, listBlobs(gitDir), gitleaks, workFolder);
 }
 
 function inventToken(): string {
