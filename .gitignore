@@ -5,6 +5,9 @@ build/
 coverage/
 .astro/
 
+# Verified local copy of Gitleaks (docs/agent-security.md)
+.tools/
+
 # Secrets and local configuration
 .env
 .env.*

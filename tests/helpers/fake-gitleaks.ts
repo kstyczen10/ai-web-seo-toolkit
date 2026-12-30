@@ -14,6 +14,10 @@ const reportPath = option('--report-path') ?? '';
 const isControl = /control/.test(reportPath);
 const fault = isControl ? undefined : process.env.FAKE_FAULT;
 
+if (args[0] === 'version') {
+  console.log(process.env.FAKE_VERSION ?? '8.30.1');
+  process.exit(0);
+}
 if (process.env.GITLEAKS_CONFIG) process.exit(1);
 if (fault === 'crash') process.exit(1);
 if (fault === 'signal') process.kill(process.ppid, 'SIGTERM');

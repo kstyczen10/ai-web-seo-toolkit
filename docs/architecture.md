@@ -17,6 +17,9 @@ Two parts share one repository and are tested separately:
 | `tooling.env`                    | Turns off Astro telemetry in the npm scripts; no secrets                                      |
 | `tools/dependency-audit/`        | Applies reviewed exceptions to `npm audit` ([ADR-0007](adr/0007-vulnerability-exceptions.md)) |
 | `tools/secret-scan/`             | Scans every file version in the Git history ([ADR-0006](adr/0006-continuous-integration.md))  |
+| `tools/agent-guards/`            | Checks each tool call of Claude Code ([ADR-0009](adr/0009-agent-guards.md))                   |
+| `tools/pre-commit/`              | Checks the staged content; started by `.githooks/pre-commit`                                  |
+| `.claude/settings.json`          | Permission rules, and the connection of the guards                                            |
 | `security/audit-exceptions.json` | The exceptions, with expiry dates                                                             |
 
 An invalid profile or origin stops the build.

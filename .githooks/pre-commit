@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks the staged content (docs/adr/0009). Git starts this in the root folder.
+exec node tools/pre-commit/cli.ts

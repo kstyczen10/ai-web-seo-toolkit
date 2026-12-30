@@ -42,7 +42,7 @@ The five checks of `CI` are required, also for administrators, and the branch mu
 ## Alternatives considered
 
 - **`-latest` runner images**: they change without a commit.
-- **A local pre-commit hook**: postponed to M2, together with the agent hooks.
+- **A local pre-commit hook**: postponed to M2, together with the agent hooks; now in [ADR-0009](0009-agent-guards.md).
 - **An own Gitleaks configuration without the skip list**: it would have to repeat all default rules or lose their updates, and binary types would still be skipped.
 
 ## Consequences
