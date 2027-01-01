@@ -1,0 +1,24 @@
+---
+const address = 'https://stolarnia.example/podziekowanie/';
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dziękujemy za zapytanie | Stolarnia Pod Lipą</title>
+    <meta
+      name="description"
+      content="Potwierdzenie wysłania zapytania o dostawę mebli."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={address} />
+  </head>
+  <body>
+    <main>
+      <h1>Dziękujemy za zapytanie</h1>
+      <p>Odpowiemy na podany adres. Stolarnia Pod Lipą to firma fikcyjna.</p>
+    </main>
+  </body>
+</html>

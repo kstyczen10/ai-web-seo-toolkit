@@ -1,0 +1,3 @@
+{
+  "text": "Bardzo dziękujemy za <strong>piękny stół</strong>!"
+}

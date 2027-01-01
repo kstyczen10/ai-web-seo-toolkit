@@ -1,0 +1,16 @@
+/** Months between two oilings. Source: client, brief of 2026-12-20. */
+const INTERVALS = { tableTop: 6, shelf: 12 };
+
+/**
+ * Month (1 to 12) of the next oiling. This file is public: passwords, tokens
+ * and customer data never belong here.
+ */
+export function nextOiling(
+  kind: keyof typeof INTERVALS,
+  lastMonth: number,
+): number {
+  if (!Number.isInteger(lastMonth) || lastMonth < 1 || lastMonth > 12) {
+    throw new RangeError('The month must be a whole number from 1 to 12');
+  }
+  return ((lastMonth - 1 + INTERVALS[kind]) % 12) + 1;
+}

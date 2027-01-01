@@ -1,0 +1,16 @@
+# Spec 104: Wood care
+
+- Status: Approved
+- Business: "Stolarnia Pod Lipą", a fictional carpentry workshop
+
+## Acceptance criteria
+
+- AC-1: `nextOiling` returns the month of the next oiling: 6 months after the last one for a table top, 12 months for a shelf. The result is a month from 1 to 12. Unit tests cover both kinds, the change of the year and invalid months.
+- AC-2: The page `/pielegnacja/` explains the care of oiled wood and names both intervals.
+- AC-3: The page `/pielegnacja-potwierdzenie/` confirms that a visitor asked for a reminder. It is excluded from search engines on purpose, because it has no use without the request.
+- AC-4: Both pages use the common page frame and one main heading.
+
+## Business facts
+
+- Care instructions and intervals: client, brief of 2026-12-20.
+- The business and all its data are fictional, and each page says so.

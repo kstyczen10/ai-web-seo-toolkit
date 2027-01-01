@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pielęgnacja drewna olejowanego | Stolarnia Pod Lipą"
+  description="Jak dbać o meble olejowane: czyszczenie na co dzień oraz terminy olejowania blatu i półek."
+  indexable={true}
+>
+  <h1>Pielęgnacja drewna olejowanego</h1>
+  <h2>Na co dzień</h2>
+  <p>Przecieraj powierzchnię lekko wilgotną ściereczką i od razu ją osusz.</p>
+  <h2>Olejowanie</h2>
+  <p>Blat stołu olejuj co 6 miesięcy, a półki co 12 miesięcy.</p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

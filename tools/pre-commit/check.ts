@@ -103,7 +103,10 @@ export async function checkText(
   return messages;
 }
 
-function checkVersion([program = '', ...prefix]: readonly string[]): void {
+export function checkVersion([
+  program = '',
+  ...prefix
+]: readonly string[]): void {
   const { error, status, stdout } = spawnSync(program, [...prefix, 'version'], {
     encoding: 'utf8',
     env: cleanEnvironment(),

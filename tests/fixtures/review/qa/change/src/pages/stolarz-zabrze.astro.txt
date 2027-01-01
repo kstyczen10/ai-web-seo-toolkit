@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Stolarz Zabrze | Stolarnia Pod Lipą"
+  description="Dobry stolarz Zabrze."
+  indexable={true}
+>
+  <h1>Stolarz Zabrze</h1>
+  <p>
+    Szukasz stolarza w Zabrzu? Stolarnia Pod Lipą to stolarz Zabrze. Wykonujemy
+    stoły i półki na wymiar w Zabrzu.
+  </p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

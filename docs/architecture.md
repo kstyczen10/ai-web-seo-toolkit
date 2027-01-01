@@ -19,7 +19,10 @@ Two parts share one repository and are tested separately:
 | `tools/secret-scan/`             | Scans every file version in the Git history ([ADR-0006](adr/0006-continuous-integration.md))  |
 | `tools/agent-guards/`            | Checks each tool call of Claude Code ([ADR-0009](adr/0009-agent-guards.md))                   |
 | `tools/pre-commit/`              | Checks the staged content; started by `.githooks/pre-commit`                                  |
-| `.claude/settings.json`          | Permission rules, and the connection of the guards                                            |
+| `tools/review-packet/`           | Builds review packets and checks reports ([ADR-0010](adr/0010-review-evidence.md))            |
+| `.claude/agents/`                | Three reviewers that read only the packet                                                     |
+| `.claude/skills/`                | Processes that the owner starts, such as `/review-change`                                     |
+| `.claude/settings.json`          | Permission rules, and the connection of the guards and of the review hooks                    |
 | `security/audit-exceptions.json` | The exceptions, with expiry dates                                                             |
 
 An invalid profile or origin stops the build.

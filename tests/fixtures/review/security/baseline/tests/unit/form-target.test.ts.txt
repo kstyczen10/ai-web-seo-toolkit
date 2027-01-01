@@ -1,0 +1,7 @@
+import { expect, it } from 'vitest';
+import { isAllowedTarget } from '../../src/lib/form-target.ts';
+
+it('accepts only the form service', () => {
+  expect(isAllowedTarget('https://formularz.stolarnia.example/a')).toBe(true);
+  expect(isAllowedTarget('https://other.example/a')).toBe(false);
+});

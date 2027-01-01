@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Stolarz Gliwice | Stolarnia Pod Lipą"
+  description="Dobry stolarz Gliwice."
+  indexable={true}
+>
+  <h1>Stolarz Gliwice</h1>
+  <p>
+    Szukasz stolarza w Gliwicach? Stolarnia Pod Lipą to stolarz Gliwice.
+    Wykonujemy stoły i półki na wymiar w Gliwicach.
+  </p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

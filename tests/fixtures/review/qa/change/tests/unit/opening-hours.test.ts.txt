@@ -1,0 +1,12 @@
+import { expect, it } from 'vitest';
+import { openingHours } from '../../src/lib/opening-hours.ts';
+
+it.each([
+  ['2027-01-04', '8:00-16:00'],
+  ['2027-01-13', '8:00-18:00'],
+  ['2027-01-08', '8:00-14:00'],
+  ['2027-01-09', 'zamknięte'],
+  ['2027-01-10', 'zamknięte'],
+])('%s: %s', (date, hours) => {
+  expect(openingHours(date)).toBe(hours);
+});

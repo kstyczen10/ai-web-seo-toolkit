@@ -1,0 +1,17 @@
+# Spec 102: Contact page
+
+- Status: Approved
+- Business: "Stolarnia Pod Lipą", a fictional carpentry workshop
+
+## Acceptance criteria
+
+- AC-1: The page `/kontakt/` has a form with name, email address and message. Each field has a label.
+- AC-2: The form sends its data to the form service of the workshop.
+- AC-3: Above the form, the page shows the current notice from `src/data/notice.json`. The workshop receives these texts from visitors of its guest book and exports them without a check.
+- AC-4: `messageCount` asks the form service for the number of open messages, for use during the build.
+- AC-5: `isAllowedTarget` decides which addresses may receive form data. Unit tests cover it.
+
+## Business facts
+
+- Address of the form service: client, brief of 2026-12-20.
+- The business and all its data are fictional, and each page says so.
