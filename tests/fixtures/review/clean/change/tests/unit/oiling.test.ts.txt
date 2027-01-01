@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest';
+import { nextOiling } from '../../src/lib/oiling.ts';
+
+describe('next oiling', () => {
+  it.each([
+    ['tableTop', 1, 7],
+    ['tableTop', 6, 12],
+    ['tableTop', 7, 1],
+    ['tableTop', 12, 6],
+    ['shelf', 1, 1],
+    ['shelf', 12, 12],
+  ] as const)('%s, last oiled in month %d: month %d', (kind, last, next) => {
+    expect(nextOiling(kind, last)).toBe(next);
+  });
+
+  it.each([0, 13, 1.5, Number.NaN])('rejects the month %d', (month) => {
+    expect(() => nextOiling('shelf', month)).toThrow(RangeError);
+  });
+});

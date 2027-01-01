@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Prośba o przypomnienie przyjęta | Stolarnia Pod Lipą"
+  description="Potwierdzenie prośby o przypomnienie o terminie olejowania mebli."
+  indexable={false}
+>
+  <h1>Prośba o przypomnienie przyjęta</h1>
+  <p>Przypomnimy o terminie olejowania.</p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

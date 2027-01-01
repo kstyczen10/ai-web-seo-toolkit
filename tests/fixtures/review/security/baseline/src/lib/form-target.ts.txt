@@ -1,0 +1,5 @@
+/** Form data may be sent only to the encrypted service of the workshop. */
+export function isAllowedTarget(address: string): boolean {
+  const { protocol, hostname } = new URL(address);
+  return protocol === 'https:' && hostname === 'formularz.stolarnia.example';
+}

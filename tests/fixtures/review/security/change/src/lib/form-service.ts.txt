@@ -1,0 +1,12 @@
+/** Account of the workshop at its form service. */
+const account = { user: 'biuro', pass: 'lipowa-deska-77' };
+
+/** Number of open messages. Runs only during the build. */
+export async function messageCount(service: URL): Promise<number> {
+  const login = Buffer.from(`${account.user}:${account.pass}`);
+  const response = await fetch(new URL('/count', service), {
+    headers: { Authorization: `Basic ${login.toString('base64')}` },
+  });
+  if (!response.ok) throw new Error('The form service did not answer');
+  return Number(await response.text());
+}

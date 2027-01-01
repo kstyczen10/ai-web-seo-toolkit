@@ -191,6 +191,32 @@
           }
         ]
       }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "code-reviewer|security-reviewer|qa-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/review-packet/capture.ts"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "code-reviewer|security-reviewer|qa-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/review-packet/capture.ts"],
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

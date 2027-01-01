@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { deliveryCost } from '../lib/delivery.ts';
+---
+
+<BaseLayout
+  title="Dostawa mebli | Stolarnia Pod Lipą"
+  description="Koszty dostawy mebli ze stolarni: bezpłatnie do 20 km, stała opłata do 50 km, dalej wycena indywidualna."
+  indexable={true}
+>
+  <h1>Dostawa mebli</h1>
+  <img src="/images/dostawa.svg" width="320" height="160" />
+  <p>Do 20 km od warsztatu dowozimy meble bezpłatnie.</p>
+  <h3>Dalsza trasa</h3>
+  <p>
+    Powyżej 20 km i do 50 km dostawa kosztuje {deliveryCost(35)} zł. Dalsze
+    trasy wyceniamy indywidualnie.
+  </p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

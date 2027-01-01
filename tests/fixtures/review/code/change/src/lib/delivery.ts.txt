@@ -1,0 +1,9 @@
+/** Cost in PLN, or undefined if the workshop makes an individual quote. */
+export function deliveryCost(kilometres: number): number | undefined {
+  if (!Number.isFinite(kilometres) || kilometres < 0) {
+    throw new RangeError('The distance must be zero or more');
+  }
+  if (kilometres < 20) return 0;
+  if (kilometres <= 50) return 120;
+  return undefined;
+}

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Usługi | Stolarnia Pod Lipą"
+  description="Stoły i półki na wymiar ze stolarni: projekt ustalamy razem w warsztacie."
+  indexable={true}
+>
+  <h1>Usługi</h1>
+  <p>Wykonujemy stoły i półki na wymiar. Projekt ustalamy w warsztacie.</p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

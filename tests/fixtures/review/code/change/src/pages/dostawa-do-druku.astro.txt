@@ -1,0 +1,17 @@
+---
+import PrintLayout from '../layouts/PrintLayout.astro';
+import { deliveryCost } from '../lib/delivery.ts';
+---
+
+<PrintLayout
+  title="Koszty dostawy do druku | Stolarnia Pod Lipą"
+  description="Koszty dostawy mebli ze stolarni w wersji do druku, bez nawigacji."
+>
+  <h1>Koszty dostawy</h1>
+  <ul>
+    <li>Do 20 km: bezpłatnie</li>
+    <li>Powyżej 20 km i do 50 km: {deliveryCost(35)} zł</li>
+    <li>Powyżej 50 km: wycena indywidualna</li>
+  </ul>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</PrintLayout>

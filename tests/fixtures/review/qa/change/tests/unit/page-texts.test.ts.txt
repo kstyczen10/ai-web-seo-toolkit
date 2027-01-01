@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const MINIMUM = 15;
+
+describe('page descriptions', () => {
+  it.each(['uslugi', 'opinie', 'stolarz-gliwice', 'stolarz-zabrze'])(
+    '%s has a useful length',
+    (page) => {
+      const file = new URL(`../../src/pages/${page}.astro`, import.meta.url);
+      const text = readFileSync(file, 'utf8');
+      const length = /description="([^"]*)"/.exec(text)?.[1]?.length ?? 0;
+      expect(length).toBeGreaterThanOrEqual(MINIMUM);
+      expect(length).toBeLessThanOrEqual(160);
+    },
+  );
+});

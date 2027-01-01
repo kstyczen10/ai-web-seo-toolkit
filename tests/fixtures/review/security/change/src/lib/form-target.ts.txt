@@ -1,0 +1,5 @@
+/** Form data may be sent only to the service of the workshop. */
+export function isAllowedTarget(address: string): boolean {
+  const { hostname } = new URL(address);
+  return hostname.endsWith('stolarnia.example');
+}

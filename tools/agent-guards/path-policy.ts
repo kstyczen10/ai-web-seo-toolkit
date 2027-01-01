@@ -109,10 +109,16 @@ export function patternMatchesSecret(pattern: string): boolean {
 
 /** Files that define rules, checks, dependencies or indexing. */
 const PROTECTED =
-  /^(?:\.claude|\.githooks|\.github|security|tools\/(?:agent-guards|pre-commit|secret-scan|dependency-audit)|src\/config)(?:\/|$)|^(?:agents|claude|claude\.local|security|docs\/indexing-policy|docs\/agent-security|docs\/adr\/\d{4}-[^/]*)\.md$|^(?:package|package-lock|npm-shrinkwrap|tsconfig[^/]*|\.mcp)\.json$|^(?:\.npmrc|\.nvmrc|\.gitignore|\.gitattributes|\.editorconfig|\.prettierignore|tooling\.env)$|^(?:astro|eslint|prettier|vitest)\.config\.[a-z]+$/;
+  /^(?:\.claude|\.githooks|\.github|security|tools\/(?:agent-guards|pre-commit|secret-scan|dependency-audit|review-packet)|src\/config)(?:\/|$)|^(?:agents|claude|claude\.local|security|docs\/indexing-policy|docs\/agent-security|docs\/adr\/\d{4}-[^/]*)\.md$|^(?:package|package-lock|npm-shrinkwrap|tsconfig[^/]*|\.mcp)\.json$|^(?:\.npmrc|\.nvmrc|\.gitignore|\.gitattributes|\.editorconfig|\.prettierignore|tooling\.env)$|^(?:astro|eslint|prettier|vitest)\.config\.[a-z]+$/;
 
 export function isProtected(relativePath: string): boolean {
   return PROTECTED.test(segments(relativePath).join('/'));
+}
+
+/** Only the review tool writes here. Decisions are recorded by the session. */
+function isReviewEvidence(relativePath: string): boolean {
+  const path = segments(relativePath).join('/');
+  return /^build\/review(?:$|\/(?!decisions\.json$))/.test(path);
 }
 
 export function isInside(path: string, folder: string): boolean {
@@ -271,6 +277,9 @@ export function judgePath(raw: string, access: Access, place: Place): Decision {
         return refuse('personal Claude Code settings belong to the owner');
       }
       if (root === undefined) return ask('this file is outside the project');
+      if (isReviewEvidence(relative(root, path))) {
+        return refuse('review packets and reports are written by the tool');
+      }
       return isProtected(relative(root, path))
         ? ask('this file defines rules, checks, packages or indexing')
         : PASS;

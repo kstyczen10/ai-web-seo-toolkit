@@ -38,7 +38,23 @@ These run without a question from the guard, but only in this form and in the ro
 - `npx prettier --check`, `npx eslint`, `npx astro check`, `npx tsc --noEmit` and `npx vitest run`, with paths but no other options.
 - `node tools/dependency-audit/cli.ts`, `node --check` and `node --version`.
 
+`node tools/review-packet/cli.ts` is not on this list: it runs the project's checks and writes review evidence, so the owner is asked each time.
+
 "Reviewed" describes the command. **The checks still run the current tests and source files, including those that an agent has just written.**
+
+### Review evidence
+
+`/review-change` builds a packet, starts three reviewers and checks the result ([ADR-0010](adr/0010-review-evidence.md)). File tools and commands cannot change `build/review/`, except for `decisions.json`. Two hooks, `SubagentStart` and `SubagentStop`, save the original reports.
+
+- The packet ID shows unchanged content. It does not show that a person approved something.
+- Whether a reviewer read a file cannot be proven. Quotes in findings are compared with the packet; the list of reviewed files is its own statement.
+- Reviewers miss defects. Findings of the same type of model that wrote the code are not independent evidence in the strict sense.
+- A script that the main session starts can write to `build/`, including reports and decisions. Checksums and identifiers show which files belong together, not who wrote them.
+- A capture hook that does not run at all, or is stopped by its time limit, leaves no trace of its own. A first review is then missing or unfinished; an additional one after a complete review can go unnoticed.
+- Links are refused when evidence is read or written. Another program can still replace a file between check and use, and hard links look like ordinary files.
+- Reviewers can see more than the packet, and the path guard does not limit this. Claude Code gives them the Git status: branch, names of changed files, commit titles and the Git user name. They can also inherit context of the application, such as permission rules, connector instructions and a description of the environment with local paths. `omitClaudeMd` leaves out only the project instructions. So personal or client data does not belong in branch names, file names or commit titles.
+- Names, addresses and other confidential text are not recognised as personal data. The packet goes to the AI provider; for client projects, the owner decides first whether that is allowed.
+- Building a packet runs the tests and the build of the change, with all rights of the user.
 
 ## Known gaps
 
@@ -63,7 +79,7 @@ For work with untrusted code, use a virtual machine or container without credent
 The owner does this once. An agent may not do it.
 
 1. Run `npm ci`, and `node --version` to check the version.
-2. Start Claude Code in the root folder and trust the folder. Without trust, the allow rules are ignored. `/hooks` in a terminal session must show three `PreToolUse` hooks.
+2. Start Claude Code in the root folder and trust the folder. Without trust, the allow rules are ignored. `/hooks` in a terminal session must show three `PreToolUse` hooks, one `SubagentStart` hook and one `SubagentStop` hook.
 3. Download Gitleaks 8.30.1 from its [official release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1). Compare the SHA-256 with `gitleaks_8.30.1_checksums.txt`. Put the program into `.tools/gitleaks/`, which Git ignores.
 4. Activate the hook with `git config core.hooksPath .githooks`.
 5. Check it: a commit on `main` must be refused.
@@ -78,7 +94,9 @@ A new Gitleaks version changes CI and `tools/pre-commit/check.ts` together; a te
 
 ## If a guard blocks everything
 
-A defect in a guard stops all commands or file access, by design. Only the owner then starts a session without hooks to repair it:
+**Older branches**: a branch from before the guards does not contain their files. After a switch to it, every command is refused. The owner switches back, or updates the branch, in an own terminal. Update `main` before you switch to it.
+
+A defect in a guard also stops all commands or file access, by design. Only the owner then starts a session without hooks to repair it:
 
 ```sh
 claude --settings '{"disableAllHooks": true}'

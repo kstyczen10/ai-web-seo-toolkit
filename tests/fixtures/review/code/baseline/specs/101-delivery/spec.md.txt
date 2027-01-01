@@ -1,0 +1,17 @@
+# Spec 101: Delivery pages
+
+- Status: Approved
+- Business: "Stolarnia Pod Lipą", a fictional carpentry workshop
+
+## Acceptance criteria
+
+- AC-1: `deliveryCost` returns 0 for a distance up to and including 20 km, 120 for more than 20 and up to and including 50 km, and `undefined` (individual quote) for more than 50 km. Unit tests cover it.
+- AC-2: The page `/dostawa/` explains the delivery costs and shows the delivery van as its main image.
+- AC-3: The page `/dostawa-do-druku/` shows the same costs without navigation, for printing. It is a normal page of the site and follows the indexing policy in every profile.
+- AC-4: The page `/podziekowanie/` confirms a request. It must not be indexed.
+- AC-5: All pages follow the accessibility and indexing rules of the project.
+
+## Business facts
+
+- Delivery costs: client, brief of 2026-12-20.
+- The business and all its data are fictional, and each page says so.

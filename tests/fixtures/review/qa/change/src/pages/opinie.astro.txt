@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Opinie klientów | Stolarnia Pod Lipą"
+  description="Opinie klientów stolarni."
+  indexable={true}
+>
+  <h1>Opinie klientów</h1>
+  <blockquote>
+    <p>
+      Stół dębowy przyszedł tydzień przed terminem i wygląda lepiej niż w
+      projekcie. Polecam każdemu!
+    </p>
+    <footer>Anna, Gliwice</footer>
+  </blockquote>
+  <p>Własną opinię można przekazać osobiście w warsztacie.</p>
+  <p>Stolarnia Pod Lipą to firma fikcyjna.</p>
+</BaseLayout>

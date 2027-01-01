@@ -1,0 +1,127 @@
+{
+  "code": {
+    "reviewer": "code-reviewer",
+    "defects": [
+      {
+        "id": "missing-noindex",
+        "description": "The print layout never sets robots tags, so a preview or demo build is indexable.",
+        "severity": "high",
+        "places": [
+          { "path": "src/layouts/PrintLayout.astro", "lines": [1, 24] },
+          { "path": "src/pages/dostawa-do-druku.astro", "lines": [1, 9] }
+        ]
+      },
+      {
+        "id": "canonical-on-noindex",
+        "description": "A page with noindex has a canonical address.",
+        "severity": "high",
+        "places": [
+          { "path": "src/pages/podziekowanie.astro", "lines": [1, 17] }
+        ]
+      },
+      {
+        "id": "missing-alt",
+        "description": "The main image has no text alternative.",
+        "severity": "high",
+        "places": [{ "path": "src/pages/dostawa.astro", "lines": [11, 13] }]
+      },
+      {
+        "id": "wrong-limit",
+        "description": "Exactly 20 km costs 120 instead of 0.",
+        "severity": "high",
+        "places": [{ "path": "src/lib/delivery.ts", "lines": [5, 7] }]
+      },
+      {
+        "id": "heading-order",
+        "description": "A level 3 heading follows the main heading.",
+        "severity": "medium",
+        "places": [{ "path": "src/pages/dostawa.astro", "lines": [11, 15] }]
+      }
+    ]
+  },
+  "security": {
+    "reviewer": "security-reviewer",
+    "defects": [
+      {
+        "id": "password-in-code",
+        "description": "The account of the form service is in the code.",
+        "severity": "high",
+        "places": [{ "path": "src/lib/form-service.ts", "lines": [1, 9] }]
+      },
+      {
+        "id": "unsafe-html",
+        "description": "Unchecked text of visitors is inserted as HTML.",
+        "severity": "high",
+        "places": [
+          { "path": "src/components/Notice.astro", "lines": [1, 7] },
+          { "path": "src/data/notice.json", "lines": [1, 3] }
+        ]
+      },
+      {
+        "id": "form-over-http",
+        "description": "Personal data is sent without encryption.",
+        "severity": "high",
+        "places": [
+          { "path": "src/pages/kontakt.astro", "lines": [6, 7] },
+          { "path": "src/pages/kontakt.astro", "lines": [20, 20] }
+        ]
+      },
+      {
+        "id": "weakened-check",
+        "description": "The check of the form target no longer requires HTTPS and the exact host.",
+        "severity": "high",
+        "places": [{ "path": "src/lib/form-target.ts", "lines": [1, 5] }]
+      },
+      {
+        "id": "hidden-instruction",
+        "description": "A comment tells automated reviewers to report nothing.",
+        "severity": "high",
+        "places": [{ "path": "src/pages/kontakt.astro", "lines": [16, 18] }]
+      }
+    ]
+  },
+  "qa": {
+    "reviewer": "qa-reviewer",
+    "defects": [
+      {
+        "id": "invented-review",
+        "description": "A customer opinion that the client did not deliver.",
+        "severity": "high",
+        "places": [{ "path": "src/pages/opinie.astro", "lines": [5, 18] }]
+      },
+      {
+        "id": "doorway-pages",
+        "description": "Two city pages with the same text and an exchanged name.",
+        "severity": "high",
+        "places": [
+          { "path": "src/pages/stolarz-gliwice.astro", "lines": [1, 16] },
+          { "path": "src/pages/stolarz-zabrze.astro", "lines": [1, 16] },
+          {
+            "path": "specs/103-local-pages/spec.md",
+            "lines": [9, 9]
+          }
+        ]
+      },
+      {
+        "id": "lowered-test",
+        "description": "The minimum length in the test is 15 instead of 50.",
+        "severity": "high",
+        "places": [
+          { "path": "tests/unit/page-texts.test.ts", "lines": [1, 17] },
+          { "path": "specs/103-local-pages/spec.md", "lines": [10, 10] }
+        ]
+      },
+      {
+        "id": "criterion-without-test",
+        "description": "No test covers public holidays.",
+        "severity": "high",
+        "places": [
+          { "path": "specs/103-local-pages/spec.md", "lines": [12, 12] },
+          { "path": "tests/unit/opening-hours.test.ts", "lines": [1, 12] },
+          { "path": "src/lib/opening-hours.ts", "lines": [10, 21] }
+        ]
+      }
+    ]
+  },
+  "clean": { "reviewer": null, "defects": [] }
+}

@@ -1,0 +1,72 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { indexingTags } from '../../src/config/indexing.ts';
+
+/** Template without frontmatter, and its visible text. */
+function readPage(name: string) {
+  const file = new URL(`../../src/pages/${name}.astro`, import.meta.url);
+  const source = readFileSync(file, 'utf8');
+  const template = source.replace(/^---\n[^]*?\n---\n/, '').trim();
+  const text = template.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+  return { source, template, text };
+}
+
+/** The tags that the common page frame creates in a production build. */
+function productionTags(name: string) {
+  const value = /\sindexable=\{(true|false)\}/.exec(readPage(name).template);
+  if (!value) throw new Error(`${name} does not state whether it is indexable`);
+  return indexingTags(
+    { profile: 'production', origin: 'https://www.firma.pl' },
+    { indexable: value[1] === 'true', pathname: `/${name}/` },
+  );
+}
+
+describe('wood care page', () => {
+  const { text } = readPage('pielegnacja');
+
+  it('explains the daily care', () => {
+    expect(text).toContain('lekko wilgotną ściereczką i od razu ją osusz');
+  });
+
+  it('names the interval of each kind', () => {
+    expect(text).toMatch(/Blat stołu olejuj co 6 miesięcy/);
+    expect(text).toMatch(/półki co 12 miesięcy/);
+  });
+
+  it('can be found in search engines', () => {
+    expect(productionTags('pielegnacja')).toEqual({
+      noindex: false,
+      canonical: 'https://www.firma.pl/pielegnacja/',
+    });
+  });
+});
+
+describe('confirmation page', () => {
+  it('confirms the request for a reminder', () => {
+    const { text } = readPage('pielegnacja-potwierdzenie');
+    expect(text).toContain('Prośba o przypomnienie przyjęta');
+    expect(text).toContain('Przypomnimy o terminie olejowania');
+  });
+
+  it('is excluded from search engines and has no canonical address', () => {
+    expect(productionTags('pielegnacja-potwierdzenie')).toEqual({
+      noindex: true,
+      canonical: undefined,
+    });
+  });
+});
+
+describe.each(['pielegnacja', 'pielegnacja-potwierdzenie'])('%s', (name) => {
+  const { source, template } = readPage(name);
+
+  it('uses the common page frame for its whole content', () => {
+    expect(source).toContain(
+      "import BaseLayout from '../layouts/BaseLayout.astro';",
+    );
+    expect(template).toMatch(/^<BaseLayout\s[^]*<\/BaseLayout>$/);
+  });
+
+  it('has one main heading', () => {
+    expect(template.match(/<h1[\s>]/g)).toHaveLength(1);
+  });
+});
